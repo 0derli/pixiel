@@ -23,4 +23,23 @@ router.get('/services/:slug', (req, res) => {
     }
 });
 
+router.post('/bookings', (req, res) => {
+    try {
+        const { name, contact, service, date } = req.body;
+
+        if (!name || !contact || !service || !date) {
+            return res.status(400).json({ error: 'Заполните все поля' });
+        }
+
+        db.prepare(`
+            INSERT INTO bookings (name, contact, service, date) 
+            VALUES (?, ?, ?, ?)
+        `).run(name, contact, service, date);
+
+        res.status(201).json({ message: 'Заявка успешно сохранена' });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
 module.exports = router;

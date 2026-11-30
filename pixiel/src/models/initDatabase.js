@@ -16,6 +16,17 @@ function initDatabase() {
             )
         `);
 
+        db.exec(`
+            CREATE TABLE IF NOT EXISTS bookings (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                name TEXT NOT NULL,
+                contact TEXT NOT NULL,
+                service TEXT NOT NULL,
+                date TEXT NOT NULL,
+                created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+            )
+        `);
+
         const count = db.prepare("SELECT COUNT(*) as count FROM services").get();
         
         if (count.count === 0) {
