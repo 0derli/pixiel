@@ -1240,3 +1240,168 @@ select option {
     font-size: 32px;
     padding: 10px;
 }
+
+.heroServiceDetail {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    width: 100%;
+    height: 318px;
+    max-height: 318px;
+    padding: 60px 0;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 120px;
+    position: relative;
+}
+
+.heroServiceDetail h1 {
+    font-family: 'strejen';
+    color: #F30F7D;
+    font-size: 8vw;
+    line-height: 0.95;
+    text-align: center;
+    margin: 20px 0 0 0;
+    z-index: 2;
+}
+
+.back-link {
+    position: absolute;
+    top: 40px;
+    left: 80px;
+    font-family: 'montserrat-regular';
+    color: #EDEDED;
+    text-decoration: none;
+    font-size: 24px;
+    transition: color 0.3s ease;
+    z-index: 10;
+}
+
+.back-link:hover {
+    color: #C1F900;
+}
+
+.serviceDetailSection {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 60px;
+    max-width: 1400px;
+    margin: 60px auto 100px auto;
+    padding: 0 40px;
+}
+
+.serviceDetailLeft {
+    display: flex;
+    flex-direction: column;
+    width: 40%;
+    max-width: 500px;
+    gap: 30px;
+}
+
+.serviceDetailLeft img {
+    width: 100%;
+    aspect-ratio: 287 / 327;
+    object-fit: cover;
+    display: block;
+}
+
+.serviceDetailLeft h2 {
+    font-family: 'strejen';
+    font-size: 48px;
+    color: #FFFFFF;
+    line-height: 1.1;
+    margin: 0;
+}
+
+.serviceDetailLeft .price {
+    font-family: 'montserrat-regular';
+    font-size: 32px;
+    color: #C1F900;
+    margin: 0;
+    font-weight: 700;
+}
+
+.btn-book {
+    display: block;
+    width: 100%;
+    background-color: #C1F900;
+    color: #0F0E10;
+    border: none;
+    font-size: 28px;
+    font-family: 'strejen';
+    cursor: pointer;
+    padding: 20px 0;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.btn-book:hover {
+    background-color: #F30F7D;
+    color: #FFFFFF;
+}
+
+.serviceDetailRight {
+    display: flex;
+    flex-direction: column;
+    width: 60%;
+    max-width: 700px;
+    gap: 40px;
+    margin-top: 20px;
+}
+
+.serviceDetailRight .description {
+    font-family: 'montserrat-regular';
+    font-size: 24px;
+    color: #EDEDED;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.serviceDetailRight h3 {
+    font-family: 'montserrat-black';
+    font-size: 28px;
+    color: #FFFFFF;
+    margin: 0 0 20px 0;
+    text-transform: uppercase;
+}
+
+.serviceDetailRight .features-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.serviceDetailRight .features-list li {
+    font-family: 'montserrat-regular';
+    font-size: 20px;
+    color: #EDEDED;
+    line-height: 1.5;
+    padding-left: 25px;
+    position: relative;
+}
+
+.serviceDetailRight .features-list li::before {
+    content: "•";
+    color: #C1F900;
+    font-size: 24px;
+    position: absolute;
+    left: 0;
+    top: -2px;
+}
+
+.serviceDetailRight .content-text {
+    font-family: 'montserrat-regular';
+    font-size: 20px;
+    color: #EDEDED;
+    line-height: 1.6;
+    margin: 0;
+}

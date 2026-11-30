@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= service.title %> — PIXIEL</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/reset.css">
+</head>
+<body>
+    <div class="blend-root">
+        <header>
+            <div class="headerPlaceholderClass" id="headerPlaceholder"></div>
+            <nav>
+                <div class="navBlock">
+                    <a href="/index.html" class="nav-link">
+                        [ <span class="nav-label">ГЛАВНАЯ</span> ]
+                    </a>
+                    <a href="/services.html" class="nav-link is-active">
+                        [ <span class="nav-label">УСЛУГИ</span> ]
+                    </a>
+                </div>
+                <div class="navBlock">
+                    <a href="/about.html" class="nav-link">
+                        [ <span class="nav-label">О НАС</span> ]
+                    </a>
+                    <a href="/contacts.html" class="nav-link">
+                        [ <span class="nav-label">КОНТАКТЫ</span> ]
+                    </a>
+                </div>
+            </nav>
+            <div class="scrollProgress" id="scrollProgress"></div>
+        </header>
+
+        <main style="margin-top: 160px; min-height: 80vh;">
+            <section class="serviceDetailSection" style="margin-top: 0;">
+                <div class="serviceDetailLeft">
+                    <a href="/services.html" class="back-link" style="position: static; margin-bottom: 20px; display: inline-block;">← Все услуги</a>
+                    <img src="<%= service.image_url %>" alt="<%= service.title %>">
+                    <h2><%= service.title %></h2>
+                    <p class="price"><%= service.price %></p>
+                    <a href="/contacts.html" class="btn-book">Записаться</a>
+                </div>
+
+                <div class="serviceDetailRight">
+                    <p class="description"><%= service.description %></p>
+                    
+                    <div>
+                        <h3>Что входит в услугу</h3>
+                        <% if (service.featuresArray && service.featuresArray.length > 0) { %>
+                            <ul class="features-list">
+                                <% service.featuresArray.forEach(function(feature) { %>
+                                    <li><%= feature %></li>
+                                <% }); %>
+                            </ul>
+                        <% } %>
+                    </div>
+
+                    <% if (service.content) { %>
+                        <div>
+                            <h3>Подробнее</h3>
+                            <p class="content-text"><%= service.content %></p>
+                        </div>
+                    <% } %>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="footer-wrap">
+                <img src="/img/footerServices.png" alt="">
+                <h3 id="footerTitle">PIXIEL</h3>
+            </div>
+        </footer>
+    </div>
+    
+    <script src="/js/scroll.js"></script>
+</body>
+</html>
